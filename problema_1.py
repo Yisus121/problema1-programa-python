@@ -8,7 +8,7 @@
 # ============================================================
 
 # --- DATOS INICIALES ---
-# Formato de cada fila: [ID Cliente, Duración (segundos), Eventos Clics]
+# Formato: [ID Cliente, Duración (segundos), Eventos Clics]
 sesiones = [
     ["C001", 210, 12],
     ["C002",  45,  2],
@@ -22,16 +22,6 @@ sesiones = [
 
 # --- MÓDULO (FUNCIÓN) ---
 def clasificar_compromiso(duracion, clics):
-    """
-    Clasifica el nivel de compromiso de una sesión.
-
-    Parámetros:
-        duracion (int): Duración de la sesión en segundos.
-        clics    (int): Número de eventos clic registrados.
-
-    Retorna:
-        str: "Alto", "Bajo" o "Medio"
-    """
     if duracion > 180 and clics > 8:
         return "Alto"
     elif duracion < 60 or clics < 3:
@@ -40,9 +30,9 @@ def clasificar_compromiso(duracion, clics):
         return "Medio"
 
 
-# --- GENERACIÓN DEL INFORME ---
+# --- INFORME ---
 print("=" * 45)
-print("   INFORME DE NIVEL DE COMPROMISO POR SESIÓN")
+print("   INFORME DE NIVEL DE COMPROMISO POR SESION")
 print("=" * 45)
 print(f"{'ID Cliente':<12} {'Duracion(s)':<13} {'Clics':<7} {'Nivel'}")
 print("-" * 45)
@@ -51,9 +41,7 @@ for sesion in sesiones:
     id_cliente = sesion[0]
     duracion   = sesion[1]
     clics      = sesion[2]
-
     nivel = clasificar_compromiso(duracion, clics)
-
     print(f"{id_cliente:<12} {duracion:<13} {clics:<7} {nivel}")
 
 print("=" * 45)
